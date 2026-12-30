@@ -90,7 +90,7 @@ https://img.shields.io/badge/GitHub%20Pages-222222?style=flat-square&logo=github
 
 ## 📖 About The Project
 
-**Eat-1token** ek modern, lightweight aur browser-based web project hai jise **GitHub Pages** par deploy kiya gaya hai. Iska main objective users ko ek fast, clean aur zero-installation experience dena hai—chahe woh desktop par hon ya mobile device par.
+**Eat-1token** GitHub Pages par hosted ek account-safety information page hai. Yeh game accounts mein sign in nahi karta, credentials ya access tokens nahi leta, aur unhe kisi API ko nahi bhejta.
 
 ### Vision & Goals
 
@@ -110,7 +110,7 @@ Is project ko banane ke peeche kuch clear goals hain:
 
 ### Who Is This For?
 
-- Users who want to explore and interact with **Eat-1token** directly in their browser.
+- Users seeking a reminder to keep passwords, login links, and access tokens private.
 - Developers looking for a clean starter structure or inspiration for lightweight web apps.
 - Contributors who want to improve UI/UX, performance, or add new features.
 
@@ -137,10 +137,9 @@ Aap is project ka live version neeche diye gaye link par dekh sakte hain:
 
 ### Core Features
 
-- **Instant Browser Execution:** Page load hote hi directly browser mein kaam karta hai.
-- **Token / Interactive Logic:** *(Yahan apne Eat-1token ke exact features describe karein.)*
-- **Real-Time Feedback:** User actions par turant visual/state updates.
-- **Lightweight State Management:** Bina heavy libraries ke smooth state handling.
+- **Account-safety guidance:** Warns users not to share passwords, login links, or access tokens with unofficial sites.
+- **Official link:** Directs users to Free Fire's official website.
+- **No credential handling:** The page has no login form, token input, or token-processing API call.
 
 ### UI/UX Features
 
@@ -171,7 +170,7 @@ Yeh project standard modern web technologies se bana hai:
 
 ## 🏗️ Architecture Overview
 
-**Eat-1token** ek static, client-side architecture follow karta hai. Iska matlab hai ki saari processing directly user ke browser mein hoti hai aur koi complex backend server manage karne ki zaroorat nahi padti.
+**Eat-1token** ek static information page hai. Ismein account sign-in, user input, token processing, ya backend/API integration nahi hai.
 
 ```text
 +----------------------------------------------------+
