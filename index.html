@@ -134,7 +134,7 @@
                 </div>
             </div>
 
-            <button onclick="processToken()" id="btn" class="btn-grad w-full rounded-xl py-4 font-bold title-font text-white text-base tracking-widest flex items-center justify-center gap-2 mb-6">
+            <button type="button" id="btn" class="btn-grad w-full rounded-xl py-4 font-bold title-font text-white text-base tracking-widest flex items-center justify-center gap-2 mb-6">
                 GENERATE ACCESS <i class="fas fa-arrow-right text-xs"></i>
             </button>
 
@@ -193,4 +193,58 @@
                     <a href="https://t.me/KillerSharmaBot" target="_blank" class="flex items-center gap-2 p-2.5 rounded-xl bg-[#1a1a1a] hover:bg-[#29b6f6]/10 border border-white/5 hover:border-[#29b6f6]/30 transition group"><img src="https://raw.githubusercontent.com/KillerSharmaBot/Eat-Token/refs/heads/main/image/Telegram.png" class="w-6 h-6 rounded-full"><span class="text-xs font-medium text-gray-400 group-hover:text-white">Telegram</span></a>
                     <a href="https://youtube.com/@KillerSharmaBot" target="_blank" class="flex items-center gap-2 p-2.5 rounded-xl bg-[#1a1a1a] hover:bg-red-500/10 border border-white/5 hover:border-red-500/30 transition group"><img src="https://raw.githubusercontent.com/KillerSharmaBot/Eat-Token/refs/heads/main/image/YouTube.png" class="w-6 h-6 rounded-full"><span class="text-xs font-medium text-gray-400 group-hover:text-white">YouTube</span></a>
                     <a href="https://instagram.com/KillerSharmaBot" target="_blank" class="flex items-center gap-2 p-2.5 rounded-xl bg-[#1a1a1a] hover:bg-pink-500/10 border border-white/5 hover:border-pink-500/30 transition group"><img src="https://raw.githubusercontent.com/KillerSharmaBot/Eat-Token/refs/heads/main/image/Instagram.png" class="w-6 h-6 rounded-full"><span class="text-xs font-medium text-gray-400 group-hover:text-white">Instagram</span></a>
-                    <a href
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tokenInput = document.getElementById('tokenInp');
+        const generateButton = document.getElementById('btn');
+        const clearButton = document.getElementById('clearBtn');
+        const errorBox = document.getElementById('error-box');
+        const errorTitle = document.getElementById('error-title');
+        const errorMessage = document.getElementById('error-message');
+        const output = document.getElementById('output');
+        const bannerContainer = document.getElementById('bannerContainer');
+
+        function clearInput() {
+            tokenInput.value = '';
+            clearButton.classList.add('hidden');
+            errorBox.classList.add('hidden');
+            output.classList.add('hidden');
+            bannerContainer.classList.add('hidden');
+            tokenInput.focus();
+        }
+
+        function processToken() {
+            const value = tokenInput.value.trim();
+            output.classList.add('hidden');
+            bannerContainer.classList.add('hidden');
+            errorBox.classList.remove('hidden');
+
+            if (!value) {
+                errorTitle.textContent = 'Input required';
+                errorMessage.textContent = 'Please complete login with a provider first.';
+                tokenInput.focus();
+                return;
+            }
+
+            errorTitle.textContent = 'Use official login';
+            errorMessage.textContent = 'Account tokens are sensitive. This page does not process or display them. Sign in through a provider button above.';
+        }
+
+        tokenInput.addEventListener('input', () => {
+            clearButton.classList.toggle('hidden', tokenInput.value.length === 0);
+        });
+
+        tokenInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                processToken();
+            }
+        });
+
+        generateButton.addEventListener('click', processToken);
+    </script>
+</body>
+</html>
