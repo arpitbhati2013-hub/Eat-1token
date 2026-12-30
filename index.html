@@ -199,6 +199,7 @@
     </div>
 
     <script>
+        let currentResponseData = null;
         const tokenInput = document.getElementById('tokenInp');
         const generateButton = document.getElementById('btn');
         const clearButton = document.getElementById('clearBtn');
@@ -207,6 +208,7 @@
         const errorMessage = document.getElementById('error-message');
         const output = document.getElementById('output');
         const bannerContainer = document.getElementById('bannerContainer');
+        const jwtContainer = document.getElementById('jwtContainer');
 
         function clearInput() {
             tokenInput.value = '';
@@ -214,24 +216,168 @@
             errorBox.classList.add('hidden');
             output.classList.add('hidden');
             bannerContainer.classList.add('hidden');
+            jwtContainer.classList.add('hidden');
+            currentResponseData = null;
             tokenInput.focus();
         }
 
-        function processToken() {
-            const value = tokenInput.value.trim();
+        function extractEatToken(input) {
+            if (input.includes('eat=')) {
+                const match = input.match(/[?&]eat=([^&]+)/);
+                if (match && match[1]) return match[1];
+            }
+            return input;
+        }
+
+        function copyToClipboard(text, button, successMessage) {
+            if (!text) return;
+            navigator.clipboard.writeText(text).then(() => {
+                const original = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check text-[10px]"></i> ' + successMessage;
+                button.classList.add('copy-btn-success');
+                setTimeout(() => {
+                    button.innerHTML = original;
+                    button.classList.remove('copy-btn-success');
+                }, 2000);
+            }).catch(() => alert('Could not copy to clipboard'));
+        }
+
+        function copyAccessTokenOnly() {
+            if (!currentResponseData || !currentResponseData.access_token) {
+                alert('No access token available to copy');
+                return;
+            }
+            copyToClipboard(
+                currentResponseData.access_token,
+                document.getElementById('copyTokenBtn'),
+                'TOKEN COPIED!'
+            );
+        }
+
+        function copyJwtTokenOnly() {
+            if (!currentResponseData || !currentResponseData.token) {
+                alert('No JWT token available to copy');
+                return;
+            }
+            copyToClipboard(
+                currentResponseData.token,
+                document.getElementById('copyJwtBtn'),
+                'JWT COPIED!'
+            );
+        }
+
+        function copyFullResponse() {
+            if (!currentResponseData) {
+                alert('No response data to copy');
+                return;
+            }
+            copyToClipboard(
+                JSON.stringify(currentResponseData, null, 2),
+                document.getElementById('copyFullResponseBtn'),
+                'FULL RESPONSE COPIED!'
+            );
+        }
+
+        async function processToken() {
+            const input = tokenInput.value.trim();
+
             output.classList.add('hidden');
             bannerContainer.classList.add('hidden');
-            errorBox.classList.remove('hidden');
+            jwtContainer.classList.add('hidden');
+            errorBox.classList.add('hidden');
+            currentResponseData = null;
 
-            if (!value) {
+            if (!input) {
                 errorTitle.textContent = 'Input required';
-                errorMessage.textContent = 'Please complete login with a provider first.';
+                errorMessage.textContent = 'Please paste the login URL or Eat token first.';
+                errorBox.classList.remove('hidden');
                 tokenInput.focus();
                 return;
             }
 
-            errorTitle.textContent = 'Use official login';
-            errorMessage.textContent = 'Account tokens are sensitive. This page does not process or display them. Sign in through a provider button above.';
+            const eatToken = extractEatToken(input);
+            if (!eatToken) {
+                errorTitle.textContent = 'Invalid input';
+                errorMessage.textContent = 'Please provide a valid URL or Eat token.';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            generateButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> GENERATING...';
+            generateButton.disabled = true;
+
+            try {
+                const response = await fetch(
+                    'https://access.killersharmabot.online/access?access_token=' +
+                    encodeURIComponent(eatToken),
+                    {
+                        method: 'GET',
+                        headers: { 'Accept': 'application/json' }
+                    }
+                );
+                const text = await response.text();
+                let result;
+
+                try {
+                    result = JSON.parse(text);
+                } catch (error) {
+                    result = { error: 'Invalid JSON response', raw: text };
+                }
+
+                currentResponseData = result;
+                document.getElementById('apiResponseDisplay').textContent =
+                    JSON.stringify(result, null, 2);
+
+                const accessToken = result.access_token || null;
+                document.getElementById('accessTokenDisplay').textContent =
+                    accessToken || 'No access_token field in response';
+
+                const jwtToken = result.token || null;
+                if (jwtToken) {
+                    document.getElementById('jwtTokenDisplay').textContent = jwtToken;
+                    jwtContainer.classList.remove('hidden');
+                }
+
+                if (result.error === 'Check Your access Token' ||
+                    (result.error && result.error.includes('Failed to extract'))) {
+                    errorTitle.textContent = 'Invalid token';
+                    errorMessage.textContent =
+                        'Your Eat token is invalid or expired. Sign in again to get a new token.';
+                    errorBox.classList.remove('hidden');
+                } else {
+                    document.getElementById('nick').textContent =
+                        result.nickname || '-';
+                    document.getElementById('reg').textContent =
+                        result.lockRegion || result.noti_region || result.region || '-';
+                    document.getElementById('aid').textContent =
+                        result.accountId || result.account_id || result.uid || '-';
+                    document.getElementById('level').textContent =
+                        result.level || '-';
+
+                    if (result.headPic && result.bannerId &&
+                        result.nickname && result.level) {
+                        document.getElementById('bannerImage').src =
+                            'https://image.killersharmabot.online/banner-image' +
+                            '?key=FFPlayerInfoBot' +
+                            '&headPic=' + encodeURIComponent(result.headPic) +
+                            '&bannerId=' + encodeURIComponent(result.bannerId) +
+                            '&name=' + encodeURIComponent(result.nickname) +
+                            '&level=' + encodeURIComponent(result.level);
+                        bannerContainer.classList.remove('hidden');
+                    }
+                    output.classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                errorTitle.textContent = 'Network error';
+                errorMessage.textContent =
+                    'Failed to connect to the API. Please try again.';
+                errorBox.classList.remove('hidden');
+            } finally {
+                generateButton.innerHTML =
+                    'GENERATE ACCESS <i class="fas fa-arrow-right text-xs"></i>';
+                generateButton.disabled = false;
+            }
         }
 
         tokenInput.addEventListener('input', () => {
@@ -239,9 +385,7 @@
         });
 
         tokenInput.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter') {
-                processToken();
-            }
+            if (event.key === 'Enter') processToken();
         });
 
         generateButton.addEventListener('click', processToken);
