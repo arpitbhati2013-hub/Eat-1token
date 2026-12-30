@@ -126,7 +126,22 @@
         }
         .safe-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(192,45,227,.36); }
         .safe-cta:focus-visible { outline: 3px solid #f0abfc; outline-offset: 3px; }
-        .safe-footer { margin: 22px 0 0; color: #777183; font-size: 11px; line-height: 1.6; text-align: center; }
+        .creator-title { margin: 24px 0 10px; color: #8f899e; font-size: 11px; letter-spacing: .16em; text-align: center; text-transform: uppercase; }
+        .creator-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        .creator-links a {
+            padding: 12px 8px;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 12px;
+            color: #c9c4d2;
+            background: rgba(255,255,255,.04);
+            font-size: 12px;
+            text-align: center;
+            text-decoration: none;
+        }
+        .creator-links a:hover { border-color: rgba(217,70,239,.5); color: #fff; background: rgba(217,70,239,.1); }
+        .creator-links a:focus-visible { outline: 3px solid #f0abfc; outline-offset: 2px; }
+        .safe-footer { margin: 18px 0 0; color: #777183; font-size: 11px; line-height: 1.6; text-align: center; }
+        @media (max-width: 380px) { .creator-links { grid-template-columns: 1fr; } }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
     </style>
 </head>
@@ -169,6 +184,12 @@
             <a class="safe-cta" href="https://ff.garena.com/" target="_blank" rel="noopener noreferrer">
                 Visit Free Fire's official website <span aria-hidden="true">↗</span>
             </a>
+            <h2 class="creator-title">Creator links</h2>
+            <nav class="creator-links" aria-label="Creator social links">
+                <a href="https://t.me/SinTheta_CosTheta" target="_blank" rel="noopener noreferrer">Telegram</a>
+                <a href="https://youtube.com/@alexegenders" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <a href="https://instagram.com/ch_arpitgujjar007" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </nav>
             <p class="safe-footer">Independent fan page. Not affiliated with or endorsed by Garena.</p>
         </section>
     </main>
