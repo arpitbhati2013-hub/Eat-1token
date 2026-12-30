@@ -143,7 +143,7 @@ Aap is project ka live version neeche diye gaye link par dekh sakte hain:
 
 ### UI/UX Features
 
-- **Clean & Minimal Interface:** Distraction-free layout jo user focus ko maintain rakhta hai.
+- **Neon gaming-inspired layout:** Purple gradients, glowing accents, and responsive safety cards.
 - **Responsive Design:** Mobile phones, tablets, laptops, aur widescreen monitors ke liye adapt hota hai.
 - **Smooth Transitions:** Clean animations jo interaction ko engaging banate hain.
 
